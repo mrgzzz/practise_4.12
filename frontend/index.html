@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car archive</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="main">
+        <nav>
+            <div class="logo-class">
+                <img src="images/logo.png" alt="logo">
+                <h3>Car archive</h3>
+            </div>
+            <div class="search-input">
+                <input type="text" placeholder="Поиск...">
+            </div>
+            <div class="nav-menu">
+                <ul>
+                    <li><a href="#" data-page="dashboard" class="active">Дашборд</a></li>
+                    <li><a href="#" data-page="trips">Рейсы</a></li>
+                    <li><a href="#" data-page="repairs">Ремонты</a></li>
+                    <li><a href="#" data-page="journal">Журнал операций</a></li>
+                </ul>
+            </div>
+            <div class="nav-footer">
+                <p>2026 СПК</p>
+            </div>
+        </nav>
+
+        <container class="dashboard">
+            <section id="dashboard" class="page active">
+                <h1>Дашборд</h1>
+                <p>Сводка по транспортным средствам</p>
+
+                <div class="info">
+                    <div class="repair">
+                        <h3>В рейсах</h3>
+                        <p>0</p>
+                    </div>
+                    <div class="repair">
+                        <h3>В ремонте</h3>
+                        <p>0</p>
+                    </div>
+                    <div class="repair">
+                        <div class="strlch">
+                            <h3>Затрачено на ТО</h3>
+                            <div class="strelochka">
+                                <select onchange="myFunction()">
+                                    <option value="value1">За месяц</option>
+                                    <option value="value2">За 3 месяца</option>
+                                    <option value="value3">За 6 месяцев</option>
+                                    <option value="value4">За год</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p>0</p>
+                    </div>
+                </div>
+
+                <div class="knopochka">
+                    <button>Создать</button>
+                </div>
+
+                <div class="TC">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Наименование</th>
+                            <th>Категория</th>
+                            <th>Действие</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Toyota celica</td>
+                            <td>B</td>
+                            <td><button onclick="openModal()">Открыть</button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Ford Focus</td>
+                            <td>B</td>
+                            <td><button onclick="openModal()">Открыть</button></td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <section id="trips" class="page">
+                <h1>Рейсы</h1>
+                <p>История поездок транспортных средств</p>
+                <div class="knopochka">
+                    <button onclick="openCreateModal()">Создать</button>
+                </div>
+                <div class="TC">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>ТС</th>
+                            <th>Водитель</th>
+                            <th>Маршрут</th>
+                            <th>Дата</th>
+                            <th>Статус</th>
+                            <th>Действие</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Toyota celica</td>
+                            <td>Иванов И.И.</td>
+                            <td>Москва — Сургут</td>
+                            <td>12.11.2026</td>
+                            <td>Завершён</td>
+                            <td><button>Открыть</button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Ford Focus</td>
+                            <td>Петров П.П.</td>
+                            <td>Сургут — Когалым</td>
+                            <td>1.12.2026</td>
+                            <td>Завершен</td>
+                            <td><button>Открыть</button></td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <section id="repairs" class="page">
+                <h1>Ремонты</h1>
+                <p>Учёт ремонтных работ и обслуживания</p>
+                
+                <div class="statistic">
+                    <h2>Статистика поломок</h2>
+                    <div class="chart" id="chart"></div>
+                    <div class="summary" id="summary"></div>
+                </div>
+
+                <div class="knopochka">
+                    <button>Создать</button>
+                </div>
+
+                <div class="TC">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>ТС</th>
+                            <th>Тип работ</th>
+                            <th>Дата</th>
+                            <th>Стоимость</th>
+                            <th>Статус</th>
+                            <th>Действие</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Toyota celica</td>
+                            <td>Замена масла</td>
+                            <td>18.11.2026</td>
+                            <td>3 500 ₽</td>
+                            <td>Завершён</td>
+                            <td><button>Открыть</button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Ford Focus</td>
+                            <td>Тормозные колодки</td>
+                            <td>4.12.2026</td>
+                            <td>7 200 ₽</td>
+                            <td>В работе</td>
+                            <td><button>Открыть</button></td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <section id="journal" class="page">
+                <h1>Журнал операций</h1>
+                <p>Все действия по транспортным средствам</p>
+                <div class="TC">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Дата</th>
+                            <th>ТС</th>
+                            <th>Операция</th>
+                            <th>Пользователь</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>11.11.2026 09:00</td>
+                            <td>Toyota celica</td>
+                            <td>Создание рейса</td>
+                            <td>Иванов И.И.</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>30.12.2026 08:00</td>
+                            <td>Ford Focus</td>
+                            <td>Изменение статуса</td>
+                            <td>Петров П.П.</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+        </container>
+    </div>
+
+    <div class="modal">
+        <div class="modal-content">
+            <h2>Информация о ТС</h2>
+            <div class="modal-text-n-image">
+                <img src="images/celica.jpg">
+                <div class="modal-text">
+                    <p>Марка: Toyota</p>
+                    <p>Модель: Celica</p>
+                    <p>Год выпуска: 1995</p>
+                    <p>Цвет: Красный</p>
+                    <p>Категория: B</p>
+                    <p>Статус: в ремонте</p>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button>Сохранить</button>
+                <button>Изменить</button>
+            </div>
+            <span onclick="closeModal();">&times;</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

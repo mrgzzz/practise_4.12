@@ -1,0 +1,356 @@
+body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F6F6F3;
+    transition: 1s;
+    color: #362f29
+}
+
+.main {
+    display: flex;
+}
+
+.logo-class {
+    align-content: center;
+}
+
+nav {
+    position: fixed;
+    height: 100vh;
+    padding: 20px 20px;
+    overflow-y: auto;
+    width: 250px;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+nav img {
+    height: 30px;
+    margin-bottom: -10px;
+}
+
+.search-input input {
+    padding: 10px;
+    border-radius: 10px;
+    border: solid 1px rgb(226, 226, 226);
+}
+
+.search-input input:focus {
+    outline: none;
+    border-color: #81766d;
+
+}
+
+.nav-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-menu li {
+    margin-bottom: 8px;
+}
+
+.nav-menu li a {
+    display: block;
+    padding: 8px 10px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 6px;
+}
+
+.nav-menu li a:hover {
+    background-color: rgb(249, 249, 249);
+    transition: 1s;
+}
+
+.nav-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 14px;
+    color: #555;
+}
+
+.dashboard {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px 40px;
+    box-sizing: border-box;
+
+   /*  background-image: url("../images/background.jpg");;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;  
+    min-height: 100vh; */
+}
+
+.info {
+    display: flex;
+    gap: 20px;
+}
+
+.strlch {
+    display: flex;
+    align-items: center;
+    justify-content: center;  
+    gap: 20px;
+}
+
+.repair {
+    flex: 1;                   
+    background-color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 0;               
+}
+
+.strelochka select {
+    padding: 8px 12px;
+    border: 1px solid #c1bdbd;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 14px;
+    color: #362f29;
+    cursor: pointer;
+}
+
+.strelochka option {
+    background: #fff;
+    color: #362f29;
+    padding: 8px;      
+}
+
+.knopochka {
+    margin-top: 20px;
+}
+
+.knopochka button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #362f29;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;  
+}
+
+.knopochka button:hover {
+    background: #554a41;
+    transition: 1s;
+}
+
+.TC {
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 16px;
+}
+
+.TC table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.TC th {
+    text-align: left;
+    padding: 10px 8px;
+    font-size: 12px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #888;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.TC td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: left;
+}
+
+.TC tr:last-child td {
+    border-bottom: none;
+}
+
+.TC tbody tr:hover {
+    background-color: #fafafa;
+}
+
+.TC button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #362f29;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.TC button:hover {
+    background: #554a41;
+    transition: 1s;
+}
+
+.modal {
+    display: none;              
+    position: fixed;
+    inset: 0;
+    background: rgba(96, 96, 96, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal[style*="block"] {
+    display: flex !important;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 24px 50px 40px;
+    border-radius: 10px;
+    position: relative;
+    min-width: 280px;
+}
+
+.modal-text-n-image {
+    display: flex;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+.modal-content img {
+    height: 250px;
+    border: solid 1px #f0ede9;
+    border-radius: 10px;
+}
+
+.modal-buttons {
+    margin-top: 40px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #362f29;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.modal-buttons button:hover {
+    background: #554a41;
+    transition: 1s;
+}
+
+.modal-content span {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    cursor: pointer;
+    font-size: 20px;
+    color: #888;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.nav-menu li a.active {
+    background-color: #f0ede9;
+    font-weight: bold;
+}
+
+/* тут короче статистика во вкладке ремонтов */
+.statistic {
+    min-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 10px 20px;
+    border-radius: 12px;
+}
+
+.statistic select, input, button {
+    padding: 8px 12px;
+    border: 1px solid #f0ede9;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.statistic button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #362f29;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer; 
+}
+
+.statistic button:hover {
+    background: #554a41;
+    transition: 1s;
+}
+
+.chart {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+    align-items: end;
+    height: 240px;
+    padding-top: 24px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar {
+    width: 100%;
+    max-width: 36px;
+    background: #81766d;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.3s ease;
+    position: relative;
+}
+
+.value {
+    font-size: 11px;
+    margin-bottom: 4px;
+    color: #374151;
+}
+
+.label {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.summary {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #4b5563;
+}
