@@ -8,7 +8,8 @@
 </head>
 <body>
     <div class="main">
-        <nav>
+        <button class="Sidenav" onclick="toggleNav()">☰</button>
+        <nav id="Sidenav">
             <div class="logo-class">
                 <img src="images/logo.png" alt="logo">
                 <h3>Car archive</h3>
@@ -29,7 +30,7 @@
             </div>
         </nav>
 
-        <container class="dashboard">
+        <container id='Dashboard' class="dashboard">
             <section id="dashboard" class="page active">
                 <h1>Дашборд</h1>
                 <p>Сводка по транспортным средствам</p>
@@ -60,7 +61,7 @@
                 </div>
 
                 <div class="knopochka">
-                    <button>Создать</button>
+                    <button onclick="openModalCreate()">Создать</button>
                 </div>
 
                 <div class="TC">
@@ -91,7 +92,7 @@
                 <h1>Рейсы</h1>
                 <p>История поездок транспортных средств</p>
                 <div class="knopochka">
-                    <button onclick="openCreateModal()">Создать</button>
+                    <button>Создать</button>
                 </div>
                 <div class="TC">
                     <table>
@@ -224,6 +225,35 @@
                 <button>Изменить</button>
             </div>
             <span onclick="closeModal();">&times;</span>
+        </div>
+    </div>
+
+    <div class="modalCreate">
+        <div class="modalCreate-content">
+            <h2>Создание записи ТС</h2>
+
+            <span onclick="closeModalCreate();">&times;</span>   <!-- ← вот он -->
+
+            <div class="modalCreate-text-n-image"> 
+                <div class="modalCreate-image">
+                    <input type="file" id="photoInput">
+                    <img id="preview" style="display: none;" alt="preview">
+                </div>
+
+                <div class="modalCreate-text">
+                    <input type="text" placeholder="Марка">
+                    <input type="text" placeholder="Модель">
+                    <input type="text" placeholder="Год выпуска">
+                    <input type="text" placeholder="Цвет">
+                    <input type="text" placeholder="Категория">
+                    <input type="text" placeholder="Статус">
+                </div>
+            </div>
+
+            <div class="modalCreate-buttons">
+                <button>Сохранить</button>
+                <button>Изменить</button>
+            </div>
         </div>
     </div>
 

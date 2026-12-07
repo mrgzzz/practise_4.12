@@ -1,7 +1,23 @@
+// давай боком
+function toggleNav() {
+    const nav = document.getElementById('Sidenav');
+    const btn = document.querySelector('.Sidenav');
+    const dash = document.getElementById('Dashboard');
+
+    const isOpen = nav.classList.toggle('open');
+
+    btn.classList.toggle('open', isOpen);
+    dash.classList.toggle('open', isOpen);
+}
 // модалька
 const modal = document.getElementsByClassName("modal")[0];
 const openModal = () => { modal.style.display = "block"; };
 const closeModal = () => { modal.style.display = "none"; };
+
+//модалька но уже для создания записей брбрбрбр
+const modalCreate = document.getElementsByClassName('modalCreate')[0];
+const openModalCreate = () => { modalCreate.style.display = "block"; };
+const closeModalCreate = () => { modalCreate.style.display = "none"; };
 
 // ну это переход, понимаешь
 const links = document.querySelectorAll(".nav-menu a");
@@ -93,12 +109,28 @@ searchInput.addEventListener("input", () => {
 
     document.querySelectorAll(".TC table").forEach(table => {
         const rows = table.querySelectorAll("tr");
-
+        const zapretValue = "Открыть";
         rows.forEach((row, idx) => {
-            if (idx === 0) return; 
-
+            if (idx === 0) {
+                return zapretValue;
+                } else {
+                if (idx === zapretValue) {
+                }
+            }
             const text = row.textContent.toLowerCase();
             row.style.display = !query || text.includes(query) ? "" : "none";
         });
     });
 });
+
+
+// загрузка фото в модальном окне создания записи короче пусть так будет пока что
+document.getElementById('photoInput').onchange = function(event) {
+    var reader = new FileReader();
+    reader.onload = function() {
+        var output = document.getElementById('preview');
+        output.src = reader.result;
+        output.style.display = 'block';
+    };
+    reader.readAsDataURL(event.target.files[0]);
+};
