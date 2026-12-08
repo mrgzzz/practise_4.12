@@ -123,7 +123,6 @@ searchInput.addEventListener("input", () => {
     });
 });
 
-
 // загрузка фото в модальном окне создания записи короче пусть так будет пока что
 document.getElementById('photoInput').onchange = function(event) {
     var reader = new FileReader();
@@ -134,3 +133,12 @@ document.getElementById('photoInput').onchange = function(event) {
     };
     reader.readAsDataURL(event.target.files[0]);
 };
+
+const startSoxr = document.getElementById("startSoxr-buttons1");
+function startSoxr(button) {
+  // Находим ячейку (второй по счёту в строке)
+  const cell = button.parentNode;
+  // Меняем текстовое содержимое
+  cell.textContent = 'Новый текст'; // Или cell.innerHTML = 'Новый HTML'
+}
+
