@@ -19,6 +19,10 @@ const modalCreate = document.getElementsByClassName('modalCreate')[0];
 const openModalCreate = () => { modalCreate.style.display = "block"; };
 const closeModalCreate = () => { modalCreate.style.display = "none"; };
 
+const calendarModal = document.getElementsByClassName('calendar-modal')[0];
+const openCalendarModal = () => {calendarModal.style.display = "block"; };
+const closeCalendarModal = () => {calendarModal.style.display = "none"; };
+
 // ну это переход, понимаешь
 const links = document.querySelectorAll(".nav-menu a");
 const pages = document.querySelectorAll(".page");
@@ -39,9 +43,19 @@ links.forEach(link => {
 
 // для стрелочки на дашборде
 function myFunction() {
-    var selectedValue = document.querySelector('select').value;
+    var select = document.querySelector('.strlch select'); // уточняем селектор!
+    var selectedValue = select.value;
     console.log(selectedValue);
-  }
+
+    if (selectedValue === 'value5') {
+        console.log('Открываем календарь');
+        document.querySelector('.calendar-modal').style.display = 'block';
+        return; 
+    }
+    filterRepairsByPeriod(selectedValue);
+}
+
+
 
 // статистика с поломками, не гоняйте пацаны вы матерям еще нужны
 const months = [
@@ -119,6 +133,7 @@ searchInput.addEventListener("input", () => {
             }
             const text = row.textContent.toLowerCase();
             row.style.display = !query || text.includes(query) ? "" : "none";
+
         });
     });
 });
@@ -134,11 +149,9 @@ document.getElementById('photoInput').onchange = function(event) {
     reader.readAsDataURL(event.target.files[0]);
 };
 
-const startSoxr = document.getElementById("startSoxr-buttons1");
-function startSoxr(button) {
-  // Находим ячейку (второй по счёту в строке)
-  const cell = button.parentNode;
-  // Меняем текстовое содержимое
-  cell.textContent = 'Новый текст'; // Или cell.innerHTML = 'Новый HTML'
+// если не находит то пусть будет сообщение "ничего не нашлось" или чет такое хзхзхзхз
+function ListFilterFunction() {
+    var selectedValue = document.querySelector('select').value;
+    console.log(selectedValue);
 }
 

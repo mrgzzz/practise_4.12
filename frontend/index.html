@@ -47,14 +47,7 @@
                     <div class="repair">
                         <div class="strlch">
                             <h3>Затрачено на ТО</h3>
-                            <div class="strelochka">
-                                <select onchange="myFunction()">
-                                    <option value="value1">За месяц</option>
-                                    <option value="value2">За 3 месяца</option>
-                                    <option value="value3">За 6 месяцев</option>
-                                    <option value="value4">За год</option>
-                                </select>
-                            </div>
+                            <button onclick="openCalendarModal()">𝄜</button>
                         </div>
                         <p>0</p>
                     </div>
@@ -68,8 +61,26 @@
                     <table>
                         <tr>
                             <th>ID</th>
-                            <th>Наименование</th>
-                            <th>Категория</th>
+                                <th>Наименование
+                                    <div class="strelochka-filter">
+                                        <select onchange="ListFilterFunction()">
+                                            <option value="value0"></option>
+                                            <option value="value1">Toyota</option>
+                                            <option value="value2">Ford</option>
+                                            <option value="value3">Газ</option>
+                                        </select>
+                                    </div>
+                                </th>
+                                <th>Категория
+                                    <div class="strelochka-filter">
+                                    <select onchange="ListFilterFunction()">
+                                        <option value="value0"></option>
+                                        <option value="value1">B</option>
+                                        <option value="value2">C</option>
+                                        <option value="value3">D</option>
+                                    </select>
+                                </div>
+                                </th>
                             <th>Действие</th>
                         </tr>
                         <tr>
@@ -251,9 +262,38 @@
             </div>
 
             <div class="modalCreate-buttons">
-                <button onclick="startSoxr" id="startSoxr-buttons1">Сохранить</button>
-                <button onclick="startIzm" id="startIzm-buttons1">Изменить</button>
+                <button>Сохранить</button>
+                <button>Изменить</button>
             </div>
+        </div>
+    </div>
+
+    <div class="calendar-modal">
+        <div class="calendar-modal-content">
+            <h2>Изменение даты и времени</h2>
+            <div class="calendar-modal-text-n-image">
+                <div class="calendar-modal-text">
+                    <button>За месяц</button>
+                    <button>За 3 месяца</button>
+                    <button>За 6 месяцев</button>
+                    <button>За год</button>
+                </div>
+                <div class="calendar-input">
+                    <div class="calendar-row">
+                        <label for="date">Введите дату:</label>
+                        <input type="date" id="date">
+                    </div>
+                    <div class="calendar-row">
+                        <label for="time">Введите время:</label>
+                        <input type="time" id="time">
+                    </div>
+                </div>
+            </div>
+            <div class="calendar-modal-buttons">
+                <button>Сохранить</button>
+                <button>Изменить</button>
+            </div>
+            <span onclick="closeCalendarModal();">&times;</span>
         </div>
     </div>
 
