@@ -155,3 +155,20 @@ function ListFilterFunction() {
     console.log(selectedValue);
 }
 
+function applyFilters() {
+    const brand = document.getElementById('filter-brand').value.toLowerCase();
+    const category = document.getElementById('filter-category').value.toLowerCase();
+
+    const rows = document.querySelectorAll('#vehicles-table tbody tr');
+
+    rows.forEach(row => {
+        const nameCell = row.children[1].textContent.toLowerCase().trim();
+        const catCell = row.children[2].textContent.toLowerCase().trim();
+
+        const matchBrand = !brand || nameCell.includes(brand);
+        const matchCategory = !category || catCell === category;
+
+        row.style.display = (matchBrand && matchCategory) ? '' : 'none';
+    });
+}
+

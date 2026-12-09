@@ -619,10 +619,50 @@ nav img {
 }
 
 .calendar-input {
-    justify-items: left;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
 }
 
 .calendar-row {
-    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
 }
 
+.filters {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-item label {
+    font-size: 13px;
+    color: #555;
+}
+
+.filter-item select {
+    padding: 6px 10px;
+    border: 1px solid #c1bdbd;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+    color: #362f29;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.filter-item select:focus {
+    outline: none;
+    border-color: #81766d;
+}

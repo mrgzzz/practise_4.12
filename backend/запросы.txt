@@ -1,0 +1,161 @@
+-- ============================================================
+-- 0. ОЧИСТКА (УДАЛЕНИЕ СТАРЫХ ТАБЛИЦ, ЕСЛИ ОНИ ЕСТЬ)
+-- ============================================================
+DROP TABLE IF EXISTS operation_log CASCADE;
+DROP TABLE IF EXISTS repairs CASCADE;
+DROP TABLE IF EXISTS trips CASCADE;
+DROP TABLE IF EXISTS vehicles CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS roles CASCADE;
+
+-- ============================================================
+-- 1. СОЗДАНИЕ ТАБЛИЦ
+-- ============================================================
+
+-- Роли
+CREATE TABLE roles (
+    id          SERIAL PRIMARY KEY,
+    name        VARCHAR(50) NOT NULL UNIQUE,   -- 'admin', 'mechanic', 'driver'
+    description TEXT
+);
+
+-- Пользователи
+CREATE TABLE users (
+    id            SERIAL PRIMARY KEY,
+    full_name     VARCHAR(150) NOT NULL,
+    login         VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id       INT NOT NULL REFERENCES roles(id) ON DELETE RESTRICT,
+    created_at    TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+-- Транспортные средства
+CREATE TABLE vehicles (
+    id            SERIAL PRIMARY KEY,
+    brand         VARCHAR(100) NOT NULL,
+    model         VARCHAR(100) NOT NULL,
+    year          INT,
+    color         VARCHAR(50),
+    category      VARCHAR(10),
+    status        VARCHAR(50) NOT NULL DEFAULT 'Свободен',
+    photo_url     TEXT,
+    created_at    TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+-- Рейсы
+CREATE TABLE trips (
+    id            SERIAL PRIMARY KEY,
+    vehicle_id    INT NOT NULL REFERENCES vehicles(id) ON DELETE RESTRICT,
+    driver_id     INT NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    route         VARCHAR(255) NOT NULL,
+    start_date    DATE NOT NULL,
+    end_date      DATE,
+    status        VARCHAR(50) NOT NULL DEFAULT 'Запланирован',
+    created_at    TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+-- Ремонты
+CREATE TABLE repairs (
+    id            SERIAL PRIMARY KEY,
+    vehicle_id    INT NOT NULL REFERENCES vehicles(id) ON DELETE RESTRICT,
+    work_type     VARCHAR(150) NOT NULL,
+    repair_date   DATE NOT NULL,
+    cost          NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    status        VARCHAR(50) NOT NULL DEFAULT 'В работе',
+    created_at    TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+-- Журнал операций
+CREATE TABLE operation_log (
+    id            SERIAL PRIMARY KEY,
+    user_id       INT NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    vehicle_id    INT REFERENCES vehicles(id) ON DELETE SET NULL,
+    operation     VARCHAR(255) NOT NULL,
+    created_at    TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+-- ============================================================
+-- 2. ЗАПОЛНЕНИЕ ДАННЫМИ
+-- ============================================================
+
+-- Роли
+INSERT INTO roles (name, description) VALUES
+('admin',    'Администратор — полный доступ'),
+('mechanic', 'Механик — ремонты и ТО'),
+('driver',   'Водитель — рейсы');
+
+-- Пользователи
+INSERT INTO users (full_name, login, password_hash, role_id) VALUES
+('Сидоров Алексей Петрович', 'sidorov',   'hash_sidorov',   (SELECT id FROM roles WHERE name = 'admin')),
+('Кузнецова Мария Игоревна', 'kuznetsova','hash_kuznetsova',(SELECT id FROM roles WHERE name = 'mechanic')),
+('Смирнов Дмитрий Олегович', 'smirnov',   'hash_smirnov',   (SELECT id FROM roles WHERE name = 'driver')),
+('Волков Андрей Сергеевич',  'volkov',    'hash_volkov',    (SELECT id FROM roles WHERE name = 'driver'));
+
+-- Транспортные средства (5 штук)
+INSERT INTO vehicles (brand, model, year, color, category, status, photo_url) VALUES
+('Toyota', 'Celica', 1995, 'Красный', 'B', 'В ремонте', 'images/celica.jpg'),
+('Ford',   'Focus',  2010, 'Синий',   'B', 'В рейсе',   'images/focus.jpg'),
+('Газ',    'Газель Next', 2021, 'Белый', 'C', 'Свободен', 'images/next.jpg'),
+('Ford',   'Transit', 2018, 'Серебристый', 'D', 'В ремонте', 'images/transit.jpg'),
+('Toyota', 'Camry',   2022, 'Черный', 'B', 'Свободен', 'images/camry.jpg');
+
+-- Рейсы
+INSERT INTO trips (vehicle_id, driver_id, route, start_date, end_date, status) VALUES
+(
+  (SELECT id FROM vehicles WHERE brand = 'Toyota' AND model = 'Celica'),
+  (SELECT id FROM users WHERE login = 'smirnov'),
+  'Москва — Сургут',
+  '2026-11-12',
+  '2026-11-14',
+  'Завершён'
+),
+(
+  (SELECT id FROM vehicles WHERE brand = 'Ford' AND model = 'Focus'),
+  (SELECT id FROM users WHERE login = 'volkov'),
+  'Сургут — Когалым',
+  '2026-12-01',
+  '2026-12-02',
+  'Завершён'
+);
+
+-- Ремонты
+INSERT INTO repairs (vehicle_id, work_type, repair_date, cost, status) VALUES
+(
+  (SELECT id FROM vehicles WHERE brand = 'Toyota' AND model = 'Celica'),
+  'Замена масла',
+  '2026-11-18',
+  3500.00,
+  'Завершён'
+),
+(
+  (SELECT id FROM vehicles WHERE brand = 'Ford' AND model = 'Focus'),
+  'Тормозные колодки',
+  '2026-12-04',
+  7200.00,
+  'В работе'
+),
+(
+  (SELECT id FROM vehicles WHERE brand = 'Ford' AND model = 'Transit'),
+  'Замена ремня ГРМ',
+  '2026-12-06',
+  12500.00,
+  'В работе'
+);
+
+-- Журнал операций
+INSERT INTO operation_log (user_id, vehicle_id, operation) VALUES
+(
+  (SELECT id FROM users WHERE login = 'smirnov'),
+  (SELECT id FROM vehicles WHERE brand = 'Toyota' AND model = 'Celica'),
+  'Создание рейса'
+),
+(
+  (SELECT id FROM users WHERE login = 'kuznetsova'),
+  (SELECT id FROM vehicles WHERE brand = 'Ford' AND model = 'Focus'),
+  'Изменение статуса'
+),
+(
+  (SELECT id FROM users WHERE login = 'sidorov'),
+  (SELECT id FROM vehicles WHERE brand = 'Газ' AND model = 'Газель Next'),
+  'Добавление ТС в базу'
+);

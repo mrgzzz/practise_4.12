@@ -47,7 +47,7 @@
                     <div class="repair">
                         <div class="strlch">
                             <h3>Затрачено на ТО</h3>
-                            <button onclick="openCalendarModal()">𝄜</button>
+                            <button onclick="openCalendarModal()">📅</button>
                         </div>
                         <p>0</p>
                     </div>
@@ -57,44 +57,51 @@
                     <button onclick="openModalCreate()">Создать</button>
                 </div>
 
+                <div class="filters">
+                    <div class="filter-item">
+                        <label for="filter-brand">Наименование:</label>
+                        <select id="filter-brand" onchange="applyFilters()">
+                            <option value="">Все</option>
+                            <option value="toyota">Toyota</option>
+                            <option value="ford">Ford</option>
+                            <option value="газ">Газ</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="filter-category">Категория:</label>
+                        <select id="filter-category" onchange="applyFilters()">
+                            <option value="">Все</option>
+                            <option value="b">B</option>
+                            <option value="c">C</option>
+                            <option value="d">D</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="TC">
-                    <table>
-                        <tr>
-                            <th>ID</th>
-                                <th>Наименование
-                                    <div class="strelochka-filter">
-                                        <select onchange="ListFilterFunction()">
-                                            <option value="value0"></option>
-                                            <option value="value1">Toyota</option>
-                                            <option value="value2">Ford</option>
-                                            <option value="value3">Газ</option>
-                                        </select>
-                                    </div>
-                                </th>
-                                <th>Категория
-                                    <div class="strelochka-filter">
-                                    <select onchange="ListFilterFunction()">
-                                        <option value="value0"></option>
-                                        <option value="value1">B</option>
-                                        <option value="value2">C</option>
-                                        <option value="value3">D</option>
-                                    </select>
-                                </div>
-                                </th>
-                            <th>Действие</th>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>Toyota celica</td>
-                            <td>B</td>
-                            <td><button onclick="openModal()">Открыть</button></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Ford Focus</td>
-                            <td>B</td>
-                            <td><button onclick="openModal()">Открыть</button></td>
-                        </tr>
+                    <table id="vehicles-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Наименование</th>
+                                <th>Категория</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Toyota celica</td>
+                                <td>B</td>
+                                <td><button onclick="openModal()">Открыть</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Ford Focus</td>
+                                <td>B</td>
+                                <td><button onclick="openModal()">Открыть</button></td>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </section>
@@ -105,6 +112,7 @@
                 <div class="knopochka">
                     <button>Создать</button>
                 </div>
+
                 <div class="TC">
                     <table>
                         <tr>
@@ -280,18 +288,19 @@
                 </div>
                 <div class="calendar-input">
                     <div class="calendar-row">
-                        <label for="date">Введите дату:</label>
-                        <input type="date" id="date">
+                        <label for="date">Введите начало:</label>
+                        <input type="date" id="date-start">
+                        <input type="time" id="time-start"></inputtype>
                     </div>
                     <div class="calendar-row">
-                        <label for="time">Введите время:</label>
-                        <input type="time" id="time">
+                        <label for="time">Введите конец:</label>
+                        <input type="date" id="date-end">
+                        <input type="time" id="time-end">
                     </div>
                 </div>
             </div>
             <div class="calendar-modal-buttons">
                 <button>Сохранить</button>
-                <button>Изменить</button>
             </div>
             <span onclick="closeCalendarModal();">&times;</span>
         </div>
