@@ -23,6 +23,22 @@ const calendarModal = document.getElementsByClassName('calendar-modal')[0];
 const openCalendarModal = () => {calendarModal.style.display = "block"; };
 const closeCalendarModal = () => {calendarModal.style.display = "none"; };
 
+const modalCreateTrips = document.getElementsByClassName('modalCreateTrips')[0];
+const openModalCreateTrips = () => { modalCreateTrips.style.display = "block"; };
+const closeModalCreateTrips = () => { modalCreateTrips.style.display = "none"; };
+
+const modalCreateRepair = document.getElementsByClassName('modalCreateRepair')[0];
+const openModalCreateRepair = () => { modalCreateRepair.style.display = "block"; };
+const closeModalCreateRepair = () => { modalCreateRepair.style.display = "none"; };
+
+
+const today = new Date();
+const btnstr = document.getElementById('btnstrl');
+btnstr.textContent = today.toLocaleDateString('ru-RU', {
+    day: '2-digit',
+    month: '2-digit'
+});
+
 // ну это переход, понимаешь
 const links = document.querySelectorAll(".nav-menu a");
 const pages = document.querySelectorAll(".page");
@@ -169,6 +185,47 @@ function applyFilters() {
         const matchCategory = !category || catCell === category;
 
         row.style.display = (matchBrand && matchCategory) ? '' : 'none';
+    });
+}
+
+function applyTripsFilters() {
+    const brand  = document.getElementById('trips-filter-brand').value.trim().toLowerCase();
+    const driver = document.getElementById('trips-filter-driver').value.trim().toLowerCase();
+    const status = document.getElementById('trips-filter-status').value.trim().toLowerCase();
+
+    const rows = document.querySelectorAll('#trips-table tr');
+
+    rows.forEach((row, idx) => {
+        if (idx === 0) return; 
+
+        const nameCell   = row.children[1].textContent.trim().toLowerCase();
+        const driverCell = row.children[2].textContent.trim().toLowerCase();
+        const statusCell = row.children[5].textContent.trim().toLowerCase();
+
+        const matchBrand  = !brand  || nameCell.includes(brand);
+        const matchDriver = !driver || driverCell.includes(driver);
+        const matchStatus = !status || statusCell.includes(status);
+
+        row.style.display = (matchBrand && matchDriver && matchStatus) ? '' : 'none';
+    });
+}
+
+function applyRepairFilters() {
+    const brand  = document.getElementById('repair-filter-brand').value.trim().toLowerCase();
+    const status = document.getElementById('repair-filter-status').value.trim().toLowerCase();
+
+    const rows = document.querySelectorAll('#repairs-table tr');
+
+    rows.forEach((row, idx) => {
+        if (idx === 0) return; 
+
+        const nameCell   = row.children[1].textContent.trim().toLowerCase();
+        const statusCell = row.children[5].textContent.trim().toLowerCase();
+
+        const matchBrand  = !brand  || nameCell.includes(brand);
+        const matchStatus = !status || statusCell.includes(status);
+
+        row.style.display = (matchBrand && matchStatus) ? '' : 'none';
     });
 }
 

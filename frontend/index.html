@@ -47,7 +47,7 @@
                     <div class="repair">
                         <div class="strlch">
                             <h3>Затрачено на ТО</h3>
-                            <button onclick="openCalendarModal()">📅</button>
+                            <button onclick="openCalendarModal()" id="btnstrl"></button>
                         </div>
                         <p>0</p>
                     </div>
@@ -110,14 +110,43 @@
                 <h1>Рейсы</h1>
                 <p>История поездок транспортных средств</p>
                 <div class="knopochka">
-                    <button>Создать</button>
+                    <button onclick="openModalCreateTrips()">Создать</button>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-item">
+                        <label for="trips-filter-brand">Наименование:</label>
+                        <select id="trips-filter-brand" onchange="applyTripsFilters()">
+                            <option value="">Все</option>
+                            <option value="toyota">Toyota</option>
+                            <option value="ford">Ford</option>
+                            <option value="газ">Газ</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="trips-filter-driver">Водитель:</label>
+                        <select id="trips-filter-driver" onchange="applyTripsFilters()">
+                            <option value="">Все</option>
+                            <option value="иванов">Иванов И.И.</option>
+                            <option value="петров">Петров П.П.</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="trips-filter-status">Статус:</label>
+                        <select id="trips-filter-status" onchange="applyTripsFilters()">
+                            <option value="">Все</option>
+                            <option value="заверш">Завершён</option>
+                            <option value="работ">В работе</option>
+                            <option value="заплан">Запланирован</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="TC">
-                    <table>
+                    <table id="trips-table">
                         <tr>
                             <th>ID</th>
-                            <th>ТС</th>
+                            <th>Наименование</th>
                             <th>Водитель</th>
                             <th>Маршрут</th>
                             <th>Дата</th>
@@ -157,11 +186,32 @@
                 </div>
 
                 <div class="knopochka">
-                    <button>Создать</button>
+                    <button onclick="openModalCreateRepair()">Создать</button>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-item">
+                        <label for="repair-filter-brand">Наименование:</label>
+                        <select id="repair-filter-brand" onchange="applyRepairFilters()">
+                            <option value="">Все</option>
+                            <option value="toyota">Toyota</option>
+                            <option value="ford">Ford</option>
+                            <option value="газ">Газ</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="repair-filter-status">Статус:</label>
+                        <select id="repair-filter-status" onchange="applyRepairFilters()">
+                            <option value="">Все</option>
+                            <option value="заверш">Завершён</option>
+                            <option value="работ">В работе</option>
+                            <option value="заплан">Запланирован</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="TC">
-                    <table>
+                    <table id="repairs-table">
                         <tr>
                             <th>ID</th>
                             <th>ТС</th>
@@ -195,7 +245,7 @@
 
             <section id="journal" class="page">
                 <h1>Журнал операций</h1>
-                <p>Все действия по транспортным средствам</p>
+                <p>Действия в системе</p>
                 <div class="TC">
                     <table>
                         <tr>
@@ -251,7 +301,7 @@
         <div class="modalCreate-content">
             <h2>Создание записи ТС</h2>
 
-            <span onclick="closeModalCreate();">&times;</span>   <!-- ← вот он -->
+            <span onclick="closeModalCreate();">&times;</span>   
 
             <div class="modalCreate-text-n-image"> 
                 <div class="modalCreate-image">
@@ -299,13 +349,96 @@
                     </div>
                 </div>
             </div>
-            <div class="calendar-modal-buttons">
-                <button>Сохранить</button>
-            </div>
+                <div class="calendar-modal-buttons">
+                    <button>Сохранить</button>
+                </div>
             <span onclick="closeCalendarModal();">&times;</span>
         </div>
     </div>
 
+    <div class="modalCreateTrips">
+        <div class="modalCreateTrips-content">
+            <h2>Создание рейса</h2>
+            <span onclick="closeModalCreateTrips();">&times;</span>
+
+            <div class="modalCreateTrips-text-n-image">
+                <div class="modalCreateTrips-text">
+                    <label>ТС
+                        <select id="trip-vehicle">
+                            <option value="">Выберите</option>
+                            <option value="Toyota celica">Toyota celica</option>
+                            <option value="Ford Focus">Ford Focus</option>
+                            <option value="Газ NEXT">Газ NEXT</option>
+                        </select>
+                    </label>
+                    <label>Водитель
+                        <select id="trip-driver">
+                            <option value="">Выберите</option>
+                            <option value="Иванов И.И.">Иванов И.И.</option>
+                            <option value="Петров П.П.">Петров П.П.</option>
+                        </select>
+                    </label>
+                    <label>Маршрут
+                        <input type="text" id="trip-route" placeholder="Москва — Сургут">
+                    </label>
+                    <label>Дата
+                        <input type="date" id="trip-date">
+                    </label>
+                    <label>Статус
+                        <select id="trip-status">
+                            <option value="Запланирован">Запланирован</option>
+                            <option value="В работе">В работе</option>
+                            <option value="Завершён">Завершён</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="modalCreateTrips-buttons">
+                <button onclick="saveTrip()">Сохранить</button>
+                <button onclick="closeModalCreateTrips()">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modalCreateRepair">
+        <div class="modalCreateRepair-content">
+            <h2>Создание ремонта</h2>
+            <span onclick="closeModalCreateRepair();">&times;</span>
+
+            <div class="modalCreateRepair-text">
+                <label>ТС
+                    <select id="repair-vehicle">
+                        <option value="">Выберите</option>
+                        <option value="Toyota celica">Toyota celica</option>
+                        <option value="Ford Focus">Ford Focus</option>
+                        <option value="Газ NEXT">Газ NEXT</option>
+                    </select>
+                </label>
+                <label>Тип работ
+                    <input type="text" id="repair-work" placeholder="Замена масла">
+                </label>
+                <label>Дата
+                    <input type="date" id="repair-date">
+                </label>
+                <label>Стоимость
+                    <input type="number" id="repair-cost" placeholder="3500" min="0">
+                </label>
+                <label>Статус
+                    <select id="repair-status">
+                        <option value="Запланирован">Запланирован</option>
+                        <option value="В работе">В работе</option>
+                        <option value="Завершён">Завершён</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="modalCreateRepair-buttons">
+                <button onclick="saveRepair()">Сохранить</button>
+                <button onclick="closeModalCreateRepair()">Отмена</button>
+            </div>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
