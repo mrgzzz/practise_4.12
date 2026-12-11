@@ -30,7 +30,8 @@
             </div>
         </nav>
 
-        <container id='Dashboard' class="dashboard">
+        <!-- Заменен несуществующий тег container на div -->
+        <div id="Dashboard" class="dashboard">
             <section id="dashboard" class="page active">
                 <h1>Дашборд</h1>
                 <p>Сводка по транспортным средствам</p>
@@ -47,7 +48,7 @@
                     <div class="repair">
                         <div class="strlch">
                             <h3>Затрачено на ТО</h3>
-                            <button onclick="openCalendarModal()" id="btnstrl"></button>
+                            <button type="button" onclick="openCalendarModal()" id="btnstrl"></button>
                         </div>
                         <p>0</p>
                     </div>
@@ -89,18 +90,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>Toyota celica</td>
-                                <td>B</td>
-                                <td><button onclick="openModal()">Открыть</button></td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Ford Focus</td>
-                                <td>B</td>
-                                <td><button onclick="openModal()">Открыть</button></td>
-                            </tr>
+                            <!-- Данные подгружаются через JS -->
                         </tbody>
                     </table>
                 </div>
@@ -127,8 +117,8 @@
                         <label for="trips-filter-driver">Водитель:</label>
                         <select id="trips-filter-driver" onchange="applyTripsFilters()">
                             <option value="">Все</option>
-                            <option value="иванов">Иванов И.И.</option>
-                            <option value="петров">Петров П.П.</option>
+                            <option value="смирнов">Смирнов Д.О.</option>
+                            <option value="волков">Волков А.С.</option>
                         </select>
                     </div>
                     <div class="filter-item">
@@ -144,33 +134,20 @@
 
                 <div class="TC">
                     <table id="trips-table">
-                        <tr>
-                            <th>ID</th>
-                            <th>Наименование</th>
-                            <th>Водитель</th>
-                            <th>Маршрут</th>
-                            <th>Дата</th>
-                            <th>Статус</th>
-                            <th>Действие</th>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>Toyota celica</td>
-                            <td>Иванов И.И.</td>
-                            <td>Москва — Сургут</td>
-                            <td>12.11.2026</td>
-                            <td>Завершён</td>
-                            <td><button>Открыть</button></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Ford Focus</td>
-                            <td>Петров П.П.</td>
-                            <td>Сургут — Когалым</td>
-                            <td>1.12.2026</td>
-                            <td>Завершен</td>
-                            <td><button>Открыть</button></td>
-                        </tr>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Наименование</th>
+                                <th>Водитель</th>
+                                <th>Маршрут</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные подгружаются через JS -->
+                        </tbody>
                     </table>
                 </div>
             </section>
@@ -212,33 +189,20 @@
 
                 <div class="TC">
                     <table id="repairs-table">
-                        <tr>
-                            <th>ID</th>
-                            <th>ТС</th>
-                            <th>Тип работ</th>
-                            <th>Дата</th>
-                            <th>Стоимость</th>
-                            <th>Статус</th>
-                            <th>Действие</th>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>Toyota celica</td>
-                            <td>Замена масла</td>
-                            <td>18.11.2026</td>
-                            <td>3 500 ₽</td>
-                            <td>Завершён</td>
-                            <td><button>Открыть</button></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Ford Focus</td>
-                            <td>Тормозные колодки</td>
-                            <td>4.12.2026</td>
-                            <td>7 200 ₽</td>
-                            <td>В работе</td>
-                            <td><button>Открыть</button></td>
-                        </tr>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>ТС</th>
+                                <th>Тип работ</th>
+                                <th>Дата</th>
+                                <th>Стоимость</th>
+                                <th>Статус</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные подгружаются через JS -->
+                        </tbody>
                     </table>
                 </div>
             </section>
@@ -248,38 +212,30 @@
                 <p>Действия в системе</p>
                 <div class="TC">
                     <table>
-                        <tr>
-                            <th>ID</th>
-                            <th>Дата</th>
-                            <th>ТС</th>
-                            <th>Операция</th>
-                            <th>Пользователь</th>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>11.11.2026 09:00</td>
-                            <td>Toyota celica</td>
-                            <td>Создание рейса</td>
-                            <td>Иванов И.И.</td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>30.12.2026 08:00</td>
-                            <td>Ford Focus</td>
-                            <td>Изменение статуса</td>
-                            <td>Петров П.П.</td>
-                        </tr>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Дата</th>
+                                <th>ТС</th>
+                                <th>Операция</th>
+                                <th>Пользователь</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные подгружаются через JS -->
+                        </tbody>
                     </table>
                 </div>
             </section>
-        </container>
+        </div>
     </div>
 
+    <!-- Модалка просмотра ТС -->
     <div class="modal">
         <div class="modal-content">
             <h2>Информация о ТС</h2>
             <div class="modal-text-n-image">
-                <img src="images/celica.jpg">
+                <img src="images/celica.jpg" alt="Фото ТС">
                 <div class="modal-text">
                     <p>Марка: Toyota</p>
                     <p>Модель: Celica</p>
@@ -297,6 +253,7 @@
         </div>
     </div>
 
+    <!-- Модалка создания ТС -->
     <div class="modalCreate">
         <div class="modalCreate-content">
             <h2>Создание записи ТС</h2>
@@ -326,6 +283,7 @@
         </div>
     </div>
 
+    <!-- Модалка календаря -->
     <div class="calendar-modal">
         <div class="calendar-modal-content">
             <h2>Изменение даты и времени</h2>
@@ -338,24 +296,25 @@
                 </div>
                 <div class="calendar-input">
                     <div class="calendar-row">
-                        <label for="date">Введите начало:</label>
+                        <label for="date-start">Введите начало:</label>
                         <input type="date" id="date-start">
-                        <input type="time" id="time-start"></inputtype>
+                        <input type="time" id="time-start">
                     </div>
                     <div class="calendar-row">
-                        <label for="time">Введите конец:</label>
+                        <label for="time-end">Введите конец:</label>
                         <input type="date" id="date-end">
                         <input type="time" id="time-end">
                     </div>
                 </div>
             </div>
-                <div class="calendar-modal-buttons">
-                    <button>Сохранить</button>
-                </div>
+            <div class="calendar-modal-buttons">
+                <button>Сохранить</button>
+            </div>
             <span onclick="closeCalendarModal();">&times;</span>
         </div>
     </div>
 
+    <!-- Модалка создания рейса -->
     <div class="modalCreateTrips">
         <div class="modalCreateTrips-content">
             <h2>Создание рейса</h2>
@@ -366,16 +325,18 @@
                     <label>ТС
                         <select id="trip-vehicle">
                             <option value="">Выберите</option>
-                            <option value="Toyota celica">Toyota celica</option>
-                            <option value="Ford Focus">Ford Focus</option>
-                            <option value="Газ NEXT">Газ NEXT</option>
+                            <!-- Изменены значения на ID из БД -->
+                            <option value="1">Toyota Celica</option>
+                            <option value="2">Ford Focus</option>
+                            <option value="3">Газ NEXT</option>
                         </select>
                     </label>
                     <label>Водитель
                         <select id="trip-driver">
                             <option value="">Выберите</option>
-                            <option value="Иванов И.И.">Иванов И.И.</option>
-                            <option value="Петров П.П.">Петров П.П.</option>
+                            <!-- Изменены значения на ID из БД -->
+                            <option value="3">Смирнов Д.О.</option>
+                            <option value="4">Волков А.С.</option>
                         </select>
                     </label>
                     <label>Маршрут
@@ -401,6 +362,7 @@
         </div>
     </div>
 
+    <!-- Модалка создания ремонта -->
     <div class="modalCreateRepair">
         <div class="modalCreateRepair-content">
             <h2>Создание ремонта</h2>
@@ -410,9 +372,10 @@
                 <label>ТС
                     <select id="repair-vehicle">
                         <option value="">Выберите</option>
-                        <option value="Toyota celica">Toyota celica</option>
-                        <option value="Ford Focus">Ford Focus</option>
-                        <option value="Газ NEXT">Газ NEXT</option>
+                        <!-- Изменены значения на ID из БД -->
+                        <option value="1">Toyota Celica</option>
+                        <option value="2">Ford Focus</option>
+                        <option value="3">Газ NEXT</option>
                     </select>
                 </label>
                 <label>Тип работ
